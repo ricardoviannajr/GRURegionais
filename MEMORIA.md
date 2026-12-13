@@ -21,7 +21,7 @@ STATUS: PAINEL WEB REGIONAL IMPLEMENTADO
 - Cabeçalho do painel agora usa “Aeroportos Regionais”, sem selo de contagem.
 - Classificação dos regionais: AP-0 (SBUF, SWKQ, SDH2) em amarelo; demais AP-1 em vermelho, no mapa e ao lado de ICAO/IATA.
 - Colaboradores reposicionados para aparecerem imediatamente acima do investimento estimado.
-- Cadastro de 23 colaboradores com lotação/função identificadas e exibidas por aeroporto; Humberto e Lucas Luz em Garanhuns, Pedro em Paulo Afonso.
+- Cadastro de 24 colaboradores com lotação/função identificadas e exibidas por aeroporto; Humberto e Lucas Luz em Garanhuns, Pedro em Paulo Afonso.
 - Cadastro de 17 trechos aéreos na seção “Voos”, antes do AISWEB; cada ficha mostra apenas trechos associados ao ICAO e mantém a lista vazia sem voos. Horários sem data informada.
 - Por ser um painel estático sem autenticação, itinerários, dados pessoais e detalhes operacionais sensíveis do DOCX não são incluídos.
 - Popup alterna a camada do mapa entre ruas Esri e imagem de satélite, centralizando o aeroporto; tile de Paulo Afonso validado com HTTP 200.

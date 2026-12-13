@@ -4,7 +4,7 @@ import { collaborators, collaboratorsForAirport, collaboratorsWithoutAirport } f
 
 describe('collaborator directory', () => {
   it('includes all collaborator records with an identified airport', () => {
-    expect(collaborators).toHaveLength(23);
+    expect(collaborators).toHaveLength(24);
     expect(collaborators.every(({ airportIata, role }) => airportIata && role)).toBe(true);
   });
 

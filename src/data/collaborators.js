@@ -15,6 +15,7 @@ export const collaborators = [
   { name: 'Humberto', role: 'Supervisor', airportIata: 'QGP' },
   { name: 'Ian Erasmo', role: 'Supervisor', airportIata: 'NSR' },
   { name: 'José Lins', role: 'Supervisor', airportIata: 'JAO' },
+  { name: 'João Paulo', role: 'AVSEC', airportIata: 'JAO' },
   { name: 'Josias Lemos', role: 'AVSEC', airportIata: 'LEC' },
   { name: 'Lucas Luz', role: 'AVSEC', airportIata: 'QGP' },
   { name: 'Maycon', role: 'AVSEC', airportIata: 'OAL' },
