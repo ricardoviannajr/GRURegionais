@@ -42,7 +42,7 @@ function MapFocus({ airport, bounds }) {
   useEffect(() => {
     const focusSelected = () => {
       if (airport) map.flyTo([airport.latitude, airport.longitude], 6, { duration: 0.7 });
-      else map.fitBounds(bounds, { padding: [50, 50] });
+      else if (bounds) map.fitBounds(bounds, { padding: [50, 50] });
     };
     document.addEventListener('map-focus-selected', focusSelected);
     return () => document.removeEventListener('map-focus-selected', focusSelected);
@@ -75,7 +75,7 @@ function PopupContent({ airport, weather, isRegional, satellite, onToggleSatelli
       <span className="popup-code">{airport.aisweb?.icao_aisweb ?? airport.icao} <b>·</b> {airport.iata}</span>
       <strong>{airport.cidade}</strong>
       <span>{airport.aeroporto}</span>
-      {isRegional && <small>Pista {airport.aisweb.pista.designadores} · {airport.aisweb.pista.comprimento_m.toLocaleString('pt-BR')} m</small>}
+      {isRegional && airport.aisweb.pista && <small>Pista {airport.aisweb.pista.designadores} · {airport.aisweb.pista.comprimento_m?.toLocaleString('pt-BR')} m</small>}
       {weather.data && <small className="popup-weather">{Math.round(weather.data.temperature_2m)}° · {describeWeatherCode(weather.data.weather_code)}</small>}
       {weather.loading && <small>Consultando clima...</small>}
       {weather.error && <small>Clima indisponível</small>}
@@ -99,7 +99,9 @@ export function RegionalMap({ airports, selectedId, weather, onSelect }) {
   const [zoom, setZoom] = useState(4);
   const selected = airports.find((airport) => airport.id === selectedId);
   const airportBounds = useMemo(
-    () => L.latLngBounds(airports.map((airport) => [airport.latitude, airport.longitude])),
+    () => (airports.length
+      ? L.latLngBounds(airports.map((airport) => [airport.latitude, airport.longitude]))
+      : null),
     [airports],
   );
 
@@ -117,7 +119,7 @@ export function RegionalMap({ airports, selectedId, weather, onSelect }) {
         <div><MapPinned size={17} /><span>COBERTURA NACIONAL</span></div>
         <button type="button" title="Centralizar aeroporto selecionado" aria-label="Centralizar aeroporto selecionado" onClick={() => document.dispatchEvent(new CustomEvent('map-focus-selected'))}><LocateFixed size={16} /></button>
       </div>
-      <MapContainer bounds={airportBounds} boundsOptions={{ padding: [24, 24] }} scrollWheelZoom className="regional-map">
+      <MapContainer {...(airportBounds ? { bounds: airportBounds, boundsOptions: { padding: [24, 24] } } : { center: [-14.2, -51.9], zoom: 4 })} scrollWheelZoom className="regional-map">
         {satellite ? (
           <TileLayer
             key="satellite"

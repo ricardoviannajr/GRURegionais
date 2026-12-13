@@ -33,4 +33,13 @@ describe('panel data helpers', () => {
     expect(sortAirportsByIcao(airports).map(({ id }) => id)).toEqual(['a', 'b']);
     expect(airports[0].id).toBe('b');
   });
+
+  it('sorts airports without AISWEB data by ICAO instead of crashing', () => {
+    const airports = [
+      { id: 'b', icao: 'SBBB' },
+      { id: 'a', icao: 'SBAA', aisweb: null },
+    ];
+    expect(sortAirportsByIcao(airports).map(({ id }) => id)).toEqual(['a', 'b']);
+    expect(sortAirportsByIcao([])).toEqual([]);
+  });
 });

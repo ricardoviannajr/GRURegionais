@@ -105,7 +105,9 @@ export function rowToAirport(row) {
     longitude: Number(row.longitude),
   };
   if (row.ap_class) airport.apClass = row.ap_class;
-  if (row.aisweb) airport.aisweb = row.aisweb;
+  if (row.aisweb) {
+    airport.aisweb = typeof row.aisweb === 'string' ? JSON.parse(row.aisweb) : row.aisweb;
+  }
   return airport;
 }
 

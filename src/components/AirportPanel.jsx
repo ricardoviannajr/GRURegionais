@@ -47,7 +47,7 @@ export function AirportPanel({ airport, weather, collaborators, flights }) {
       <div className="airport-identity">
         <div className="airport-codes">
           <span>{icao}</span><b>{airport.iata}</b>
-          {isRegional && <strong className={`airport-class airport-class-${airport.apClass.toLowerCase().replace('-', '')}`}>{airport.apClass}</strong>}
+          {isRegional && airport.apClass && <strong className={`airport-class airport-class-${airport.apClass.toLowerCase().replace('-', '')}`}>{airport.apClass}</strong>}
         </div>
         <h2>{airport.cidade}<span> · {airport.uf}</span></h2>
         <p>{airport.aeroporto}</p>

@@ -111,6 +111,7 @@ button { cursor: pointer; }
 .collaborator-row span { color: #78817e; font-size: 9px; }
 .collaborator-empty { margin: 0; color: #78817e; font-size: 10px; }
 .map-panel { position: relative; flex: 1; min-width: 0; background: #e9eee9; }
+.map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: #78817e; font-size: 12px; }
 .map-heading { position: absolute; z-index: 500; top: 17px; left: 58px; right: 18px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
 .map-heading > div, .map-heading button { display: flex; align-items: center; justify-content: center; height: 34px; background: #fff; border: 1px solid #e4e8e4; box-shadow: 0 2px 8px #1e30261a; }
 .map-heading > div { gap: 8px; padding: 0 11px; color: #4c5651; border-radius: 3px; font-size: 9px; font-weight: 700; letter-spacing: .09em; }

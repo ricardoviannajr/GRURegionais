@@ -14,5 +14,6 @@ export function flightsForAirport(flights, icao) {
 }
 
 export function sortAirportsByIcao(airports) {
-  return [...airports].sort((a, b) => a.aisweb.icao_aisweb.localeCompare(b.aisweb.icao_aisweb));
+  const code = (airport) => airport.aisweb?.icao_aisweb ?? airport.icao ?? '';
+  return [...airports].sort((a, b) => code(a).localeCompare(code(b)));
 }

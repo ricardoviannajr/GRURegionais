@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { RadioTower } from 'lucide-react';
+import { MapPinned, RadioTower } from 'lucide-react';
 import { AdminUsers } from './components/AdminUsers.jsx';
 import { AirportPanel } from './components/AirportPanel.jsx';
 import { AuthGate } from './components/AuthGate.jsx';
@@ -79,7 +79,7 @@ function Panel({ user, onLogout }) {
               aria-pressed={active}
               onClick={() => selectAirport(airport)}
             >
-              <strong>{airport.aisweb.icao_aisweb}</strong>
+              <strong>{airport.aisweb?.icao_aisweb ?? airport.icao}</strong>
               <span>{airport.cidade}</span>
             </button>
           );
@@ -99,12 +99,21 @@ function Panel({ user, onLogout }) {
             <span>{dataError || (panelData ? 'Selecione um aeroporto regional no mapa.' : 'Carregando dados do painel…')}</span>
           </aside>
         )}
-        <RegionalMap
-          airports={allAirports}
-          selectedId={selectedId}
-          weather={weather}
-          onSelect={setSelectedId}
-        />
+        {allAirports.length > 0 ? (
+          <RegionalMap
+            airports={allAirports}
+            selectedId={selectedId}
+            weather={weather}
+            onSelect={setSelectedId}
+          />
+        ) : (
+          <section className="map-panel" aria-label="Mapa dos aeroportos">
+            <div className="map-heading">
+              <div><MapPinned size={17} /><span>COBERTURA NACIONAL</span></div>
+            </div>
+            <p className="map-loading">{dataError || 'Carregando mapa…'}</p>
+          </section>
+        )}
       </section>
       {showUsers ? <AdminUsers onClose={() => setShowUsers(false)} /> : null}
       <footer className="app-footer">
