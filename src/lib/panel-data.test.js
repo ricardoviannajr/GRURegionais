@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { collaboratorsForAirport, flightsForAirport, sortAirportsByIcao } from './panel-data.js';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  collaboratorsForAirport, fetchPanelData, flightsForAirport, sortAirportsByIcao,
+} from './panel-data.js';
 
 const collaborators = [
   { name: 'Ana', role: 'Supervisor', airportIata: 'AAA' },
@@ -41,5 +43,27 @@ describe('panel data helpers', () => {
     ];
     expect(sortAirportsByIcao(airports).map(({ id }) => id)).toEqual(['a', 'b']);
     expect(sortAirportsByIcao([])).toEqual([]);
+  });
+});
+
+describe('fetchPanelData', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('rejects an empty airport list instead of loading forever', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true, json: async () => ({ airports: [] }),
+    })));
+    await expect(fetchPanelData()).rejects.toThrow('sem aeroportos');
+  });
+
+  it('times out with a clear message', async () => {
+    vi.stubGlobal('fetch', vi.fn((url, options) => new Promise((resolve, reject) => {
+      options.signal.addEventListener('abort', () => {
+        const error = new Error('aborted');
+        error.name = 'AbortError';
+        reject(error);
+      });
+    })));
+    await expect(fetchPanelData(10)).rejects.toThrow('demorou demais');
   });
 });

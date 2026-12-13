@@ -49,10 +49,11 @@ export async function seedPanelData(sql, seed) {
 
 export async function loadPanelData(sql) {
   await ensureSchema(sql);
-  const airportRows = await sql`SELECT * FROM airports ORDER BY sort_order, id`;
-  const collaboratorRows = await sql`
-    SELECT name, role, airport_iata FROM collaborators ORDER BY airport_iata, name`;
-  const flightRows = await sql`SELECT * FROM flights ORDER BY sort_order`;
+  const [airportRows, collaboratorRows, flightRows] = await Promise.all([
+    sql`SELECT * FROM airports ORDER BY sort_order, id`,
+    sql`SELECT name, role, airport_iata FROM collaborators ORDER BY airport_iata, name`,
+    sql`SELECT * FROM flights ORDER BY sort_order`,
+  ]);
   return {
     airports: airportRows.filter((row) => row.kind === 'regional').map(rowToAirport),
     gruAirport: airportRows.filter((row) => row.kind === 'reference').map(rowToAirport)[0] ?? null,

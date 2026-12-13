@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MapPinned, RadioTower } from 'lucide-react';
 import { AdminUsers } from './components/AdminUsers.jsx';
+import { AviationLoading } from './components/AviationLoading.jsx';
 import { AirportPanel } from './components/AirportPanel.jsx';
 import { AuthGate } from './components/AuthGate.jsx';
 import { RegionalMap } from './components/RegionalMap.jsx';
@@ -13,19 +14,24 @@ function Panel({ user, onLogout }) {
   const [panelData, setPanelData] = useState(null);
   const [dataError, setDataError] = useState('');
   const [selectedId, setSelectedId] = useState(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const airports = panelData?.airports ?? [];
   const allAirports = panelData?.gruAirport ? [...airports, panelData.gruAirport] : airports;
   const [weather, setWeather] = useState({ loading: true, data: null, error: '' });
   const selectedAirport = allAirports.find((airport) => airport.id === selectedId) ?? null;
 
   useEffect(() => {
+    let cancelled = false;
+    setDataError('');
     fetchPanelData()
       .then((data) => {
+        if (cancelled) return;
         setPanelData(data);
         setSelectedId(data.airports[0]?.id ?? null);
       })
-      .catch((error) => setDataError(error.message));
-  }, []);
+      .catch((error) => { if (!cancelled) setDataError(error.message); });
+    return () => { cancelled = true; };
+  }, [loadAttempt]);
 
   useEffect(() => {
     if (!selectedAirport) {
@@ -50,6 +56,16 @@ function Panel({ user, onLogout }) {
     document.dispatchEvent(new CustomEvent('map-focus-airport', {
       detail: { latitude: airport.latitude, longitude: airport.longitude, zoom: 6 },
     }));
+  }
+
+  if (!panelData) {
+    return (
+      <AviationLoading
+        error={dataError}
+        onRetry={() => setLoadAttempt((attempt) => attempt + 1)}
+        onLogout={onLogout}
+      />
+    );
   }
 
   return (
