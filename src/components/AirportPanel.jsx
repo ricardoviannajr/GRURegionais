@@ -1,7 +1,9 @@
-import { Activity, ArrowUpRight, CloudSun, Gauge, MapPin, Radio, Wind } from 'lucide-react';
+import { Activity, ArrowUpRight, CalendarDays, CloudSun, Gauge, MapPin, Radio, Wind } from 'lucide-react';
 import { CollaboratorSection } from './CollaboratorSection.jsx';
 import { FlightSchedule } from './FlightSchedule.jsx';
+import { NotamSection } from './NotamSection.jsx';
 import { describeWeatherCode } from '../lib/weather.js';
+import { operationDaysLabel } from '../lib/flight-route.js';
 
 function DataLine({ label, value, icon: Icon }) {
   return (
@@ -49,6 +51,12 @@ export function AirportPanel({ airport, weather, collaborators, flights }) {
         <div className="airport-codes">
           <span>{icao}</span><b>{airport.iata}</b>
           {isRegional && airport.apClass && <strong className={`airport-class airport-class-${airport.apClass.toLowerCase().replace('-', '')}`}>{airport.apClass}</strong>}
+          {isRegional && (
+            <span className="airport-operation" title="Dias de operação">
+              <CalendarDays size={11} />
+              {operationDaysLabel(flights, icao) ?? 'Operação: a confirmar'}
+            </span>
+          )}
         </div>
         <h2>{airport.cidade}<span> · {airport.uf}</span></h2>
         <p>{airport.aeroporto}</p>
@@ -76,6 +84,7 @@ export function AirportPanel({ airport, weather, collaborators, flights }) {
         )}
       </section>
 
+      <NotamSection icao={icao} />
     </aside>
   );
 }

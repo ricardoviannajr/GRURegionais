@@ -60,6 +60,11 @@ const SCHEMA = [
     sort_order INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (number, origin_icao, destination_icao, departure)
   )`,
+  `CREATE TABLE IF NOT EXISTS notam_cache (
+    icao TEXT PRIMARY KEY,
+    payload JSONB NOT NULL,
+    fetched_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`,
 ];
 
 export async function ensureSchema(sql) {

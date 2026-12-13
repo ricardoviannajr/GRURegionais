@@ -240,3 +240,20 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .loading-bg, .loading-bar span { animation: none; }
 }
+
+.airport-codes { flex-wrap: wrap; }
+.airport-operation { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 2px; color: #1f5c4d; background: #e3f0ea; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.plane-marker-wrap { background: transparent; border: 0; pointer-events: none; }
+.plane-marker { display: grid; place-items: center; width: 26px; height: 26px; filter: drop-shadow(0 2px 4px #13221d66); }
+.route-endpoint { display: grid; place-items: center; width: 46px; height: 20px; border: 1px solid #fff; border-radius: 3px; color: #fff; background: #e8590c; box-shadow: 0 1px 5px #13221d70; font-size: 8px; font-weight: 700; letter-spacing: .05em; }
+
+.notam-section .section-title span { display: inline-flex; align-items: center; gap: 6px; }
+.notam-note { margin: 8px 0 2px 26px; color: #5b6660; font-size: 12px; line-height: 1.55; }
+.notam-note a { color: #1f5c4d; font-weight: 700; }
+.notam-item { margin: 10px 0 0 26px; padding: 10px 12px; border-left: 3px solid var(--orange); background: #fdf3ec; border-radius: 0 6px 6px 0; }
+.notam-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.notam-head strong { font-size: 12px; color: #8a3a10; }
+.notam-head span { font-size: 10px; color: #7a6a5e; }
+.notam-item small { display: block; margin-top: 4px; font-size: 11px; color: #7a6a5e; }
+.notam-item p { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: #3d4742; overflow-wrap: anywhere; }
+.notam-credit { display: block; margin: 10px 0 0 26px; font-size: 10px; color: #8a928e; }
