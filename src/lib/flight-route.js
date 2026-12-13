@@ -1,4 +1,4 @@
-// Aeroportos de conexão fora da lista de regionais + GRU (coordenadas públicas).
+// Aeroportos de conexão fora da lista de regionais (coordenadas públicas).
 export const EXTERNAL_AIRPORTS = {
   SBCF: { cidade: 'Confins', latitude: -19.635, longitude: -43.966 },
   SBCY: { cidade: 'Cuiabá', latitude: -15.653, longitude: -56.116 },
@@ -36,14 +36,18 @@ export function routesForAirport(selected, airports, flights) {
       if (resolved) endpoints.set(other[1], resolved);
     }
   }
-  if (endpoints.size === 0) {
-    const gru = airports.find((airport) => !airport.aisweb);
-    if (gru) endpoints.set(airportIcao(gru), resolveEndpoint(airportIcao(gru), gru.cidade, airports));
-  }
+  // Sem voos cadastrados, nenhuma rota é desenhada: GRU é só referência no mapa.
   return [...endpoints.values()].map((endpoint) => ({
     from: endpoint,
     to: { icao, cidade: selected.cidade, latitude: selected.latitude, longitude: selected.longitude },
   }));
+}
+
+export function routeBounds(routes) {
+  if (!routes?.length) return null;
+  const points = routes.flatMap((route) => [route.from, route.to])
+    .map((point) => [point.latitude, point.longitude]);
+  return points;
 }
 
 export function arcPoints(from, to, segments = 48) {

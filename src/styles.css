@@ -242,7 +242,7 @@ button { cursor: pointer; }
 }
 
 .airport-codes { flex-wrap: wrap; }
-.airport-operation { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 2px; color: #1f5c4d; background: #e3f0ea; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.airport-operation { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 2px; color: #000; background: #ffd60a; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
 .plane-marker-wrap { background: transparent; border: 0; pointer-events: none; }
 .plane-marker { display: grid; place-items: center; width: 26px; height: 26px; filter: drop-shadow(0 2px 4px #13221d66); }
 .route-endpoint { display: grid; place-items: center; width: 46px; height: 20px; border: 1px solid #fff; border-radius: 3px; color: #fff; background: #e8590c; box-shadow: 0 1px 5px #13221d70; font-size: 8px; font-weight: 700; letter-spacing: .05em; }

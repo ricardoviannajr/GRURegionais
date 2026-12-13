@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arcPoints, operationDaysLabel, pointAtArc, routesForAirport } from './flight-route.js';
+import { arcPoints, operationDaysLabel, pointAtArc, routeBounds, routesForAirport } from './flight-route.js';
 
 const gru = { id: 'gru', icao: 'SBGR', cidade: 'Guarulhos', latitude: -23.44, longitude: -46.47 };
 const aracati = {
@@ -19,10 +19,26 @@ describe('routesForAirport', () => {
     expect(routes[0].to.icao).toBe('SBAC');
   });
 
-  it('sem voos cadastrados, usa GRU como origem de referência', () => {
-    const routes = routesForAirport(aracati, [aracati, gru], []);
-    expect(routes).toHaveLength(1);
-    expect(routes[0].from.icao).toBe('SBGR');
+  it('sem voos cadastrados, não desenha rota (sem fallback para GRU)', () => {
+    expect(routesForAirport(aracati, [aracati, gru], [])).toEqual([]);
+  });
+
+  it('Lençóis mostra as duas rotas reais: Confins e Salvador', () => {
+    const lencois = {
+      id: 2, icao: 'SBLE', cidade: 'Lençóis', latitude: -12.478, longitude: -41.277,
+      aisweb: { icao_aisweb: 'SBLE' },
+    };
+    const lencoisFlights = [
+      { origin: ['Confins', 'SBCF'], destination: ['Lençóis', 'SBLE'] },
+      { origin: ['Lençóis', 'SBLE'], destination: ['Salvador', 'SBSV'] },
+      { origin: ['Salvador', 'SBSV'], destination: ['Lençóis', 'SBLE'] },
+      { origin: ['Lençóis', 'SBLE'], destination: ['Confins', 'SBCF'] },
+    ];
+    const routes = routesForAirport(lencois, [lencois, gru], lencoisFlights);
+    expect(routes.map((route) => route.from.icao)).toEqual(['SBCF', 'SBSV']);
+    const points = routeBounds(routes);
+    expect(points).toContainEqual([-12.909, -38.323]); // Salvador dentro do enquadramento
+    expect(points).toContainEqual([-19.635, -43.966]); // Confins também
   });
 
   it('não anima rota para o próprio GRU', () => {

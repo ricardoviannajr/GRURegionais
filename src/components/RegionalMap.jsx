@@ -4,6 +4,7 @@ import L from 'leaflet';
 import { LocateFixed, Map as MapIcon, MapPinned, Satellite } from 'lucide-react';
 import { describeWeatherCode } from '../lib/weather.js';
 import { FlightRouteAnimation } from './FlightRouteAnimation.jsx';
+import { routeBounds, routesForAirport } from '../lib/flight-route.js';
 
 const markerIcons = new Map();
 
@@ -38,16 +39,20 @@ function ZoomTracker({ onZoom }) {
   return null;
 }
 
-function MapFocus({ airport, bounds }) {
+function MapFocus({ airport, airports, bounds, flights }) {
   const map = useMap();
   useEffect(() => {
     const focusSelected = () => {
-      if (airport) map.flyTo([airport.latitude, airport.longitude], 6, { duration: 0.7 });
+      // Enquadra todas as rotas do aeroporto, para nenhuma ponta ficar fora da tela.
+      const points = routeBounds(routesForAirport(airport, airports, flights));
+      if (points) map.flyToBounds(L.latLngBounds(points), { padding: [46, 46], duration: 0.7 });
+      else if (airport) map.flyTo([airport.latitude, airport.longitude], 6, { duration: 0.7 });
       else if (bounds) map.fitBounds(bounds, { padding: [50, 50] });
     };
+    focusSelected();
     document.addEventListener('map-focus-selected', focusSelected);
     return () => document.removeEventListener('map-focus-selected', focusSelected);
-  }, [airport, bounds, map]);
+  }, [airport, airports, bounds, flights, map]);
   useEffect(() => {
     const focusAirport = (event) => {
       const { latitude, longitude, zoom } = event.detail ?? {};
@@ -134,7 +139,7 @@ export function RegionalMap({ airports, selectedId, weather, flights, onSelect }
             url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
           />
         )}
-        <MapFocus airport={selected} bounds={airportBounds} />
+        <MapFocus airport={selected} airports={airports} bounds={airportBounds} flights={flights} />
         <ZoomTracker onZoom={setZoom} />
         <FlightRouteAnimation airports={airports} selected={selected} flights={flights} />
         {airports.map((airport) => {
