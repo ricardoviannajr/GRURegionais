@@ -1,4 +1,6 @@
-import loadingImage from '../assets/loading-aeroporto.webp';
+import loadingImageBase64 from '../assets/loading-aeroporto.b64?raw';
+
+const loadingImage = `data:image/webp;base64,${loadingImageBase64}`;
 
 export function AviationLoading({ error, onRetry, onLogout }) {
   return (

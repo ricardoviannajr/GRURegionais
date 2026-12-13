@@ -72,7 +72,7 @@ arquivo incluído no deploy de migração; depois de popular, ele deve sair do
 deploy.
 
 Após o login, a tela de carregamento exibe imagem de aeroporto ao amanhecer
-(`src/assets/loading-aeroporto.webp`) com barra de progresso; erros de
+(`src/assets/loading-aeroporto.b64`) com barra de progresso; erros de
 renderização caem numa barreira de erro com botão de recarregar, nunca em
 tela branca. O HTML é servido com `Cache-Control: no-cache` e os assets
 versionados com cache imutável (`vercel.json`), para o navegador sempre
