@@ -16,11 +16,20 @@ export function formatUpdatedAt(value, now = new Date()) {
   return `${day} às ${time}`;
 }
 
+// Malha e cadastro têm data de carga conhecida, sem hora confiável:
+// exibem só o dia, sem inventar horário.
+function formatUpdatedDay(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: TZ });
+}
+
 export function statusModules(meta = {}, weatherAt = null, now = new Date()) {
   return [
     { label: 'NOTAMs (AISWEB)', value: formatUpdatedAt(meta.notam, now) },
-    { label: 'Voos / malha', value: formatUpdatedAt(meta.flights, now) },
+    { label: 'Voos / malha', value: formatUpdatedDay(meta.flights) },
     { label: 'Clima (Open-Meteo)', value: formatUpdatedAt(weatherAt, now) },
-    { label: 'Dados cadastrais', value: formatUpdatedAt(meta.data, now) },
+    { label: 'Dados cadastrais', value: formatUpdatedDay(meta.data) },
   ].filter((module) => module.value);
 }
