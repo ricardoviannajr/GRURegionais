@@ -24,14 +24,21 @@ function parsePeriod(text) {
   return { start: start.toISOString(), end: end === 'PERM' ? 'PERM' : end.toISOString() };
 }
 
+export function notamSingleUrl(notamId) {
+  return /^\d+$/.test(String(notamId ?? ''))
+    ? `https://aisweb.decea.mil.br/?i=notam&view=single&notam_id=${notamId}`
+    : null;
+}
+
 function parseBlock(block) {
   const id = block.match(/badge[^"]*">([A-Z]\d{4}\/\d{2})</)?.[1] ?? null;
+  const url = notamSingleUrl(block.match(/notam_id=(\d+)/)?.[1]);
   const msg = stripTags(block.match(/<div class="msg"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '');
   const lines = msg.split('\n').map((line) => line.trim()).filter(Boolean)
     .filter((line) => !line.startsWith('Q)') && !line.startsWith('ORIGEM:'));
   const period = parsePeriod(stripTags(block.match(/title="Período">([^<]+)</)?.[1] ?? ''));
   const schedule = stripTags(block.match(/fa-clock"><\/i>\s*([^<]+)/)?.[1] ?? '').trim() || null;
-  return { id, start: period.start, end: period.end, schedule, text: lines.join(' ') || null };
+  return { id, url, start: period.start, end: period.end, schedule, text: lines.join(' ') || null };
 }
 
 export function parsePublicNotamsHtml(html, now = new Date()) {

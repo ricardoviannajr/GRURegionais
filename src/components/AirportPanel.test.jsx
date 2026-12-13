@@ -23,6 +23,16 @@ describe('AirportPanel weather transition', () => {
     );
     expect(html).toContain('Paulo Afonso');
     expect(html).toContain('Consultando condições locais');
+    expect(html).toContain('Sem voo');
+    expect(html).not.toContain('Operação: a confirmar');
+  });
+
+  it('keeps "a confirmar" when flights exist without day data', () => {
+    const flights = [{ origin: ['Recife', 'SBRF'], destination: ['Paulo Afonso', 'SBUF'], number: 'XX 1', airline: 'Azul', departure: '09:00', arrival: '10:00', aircraft: 'ATR' }];
+    const html = renderToString(
+      <AirportPanel airport={airport} weather={{ loading: false, data: null, error: '' }}
+        collaborators={[]} flights={flights} />,
+    );
     expect(html).toContain('Operação: a confirmar');
   });
 

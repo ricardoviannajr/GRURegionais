@@ -109,11 +109,15 @@ export function flightDaysLabel(flight) {
 
 export function operationDaysLabel(flights, icao) {
   const days = new Set();
+  let hasFlight = false;
   for (const flight of flights ?? []) {
     if (flight.origin?.[1] === icao || flight.destination?.[1] === icao) {
+      hasFlight = true;
       parseDays(flight.days ?? flight.dias ?? flight.weekdays).forEach((day) => days.add(day));
     }
   }
+  // Sem nenhum voo cadastrado, a etiqueta diz direto: "Sem voo".
+  if (!hasFlight) return 'Sem voo';
   if (days.size === 0) return null;
   if (days.size === 7) return 'Diário';
   const order = [1, 2, 3, 4, 5, 6, 0];

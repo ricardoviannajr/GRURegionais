@@ -25,6 +25,8 @@ describe('parsePublicNotamsHtml', () => {
     expect(papi.start).toBe('2026-11-26T17:25:00.000Z');
     expect(papi.end).toBe('2026-12-26T21:00:00.000Z');
     expect(papi.schedule).toBe('DLY 1200-2200');
+    expect(papi.url).toBe('https://aisweb.decea.mil.br/?i=notam&view=single&notam_id=1');
+    expect(notams[0].url).toBeNull();
   });
 
   it('returns empty list for locality without NOTAM', () => {

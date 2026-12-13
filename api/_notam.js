@@ -49,8 +49,13 @@ function normalize(block) {
   const start = parseNotamDate(tagValue(block, ['b', 'inicio', 'dt_inicio', 'start', 'validFrom'])) ?? fromRaw.start ?? null;
   const end = parseNotamDate(tagValue(block, ['c', 'fim', 'dt_fim', 'end', 'validTo'])) ?? fromRaw.end ?? null;
   const text = (fromRaw.text || raw || '').replace(/\s+/g, ' ').trim();
+  const numericId = [tagValue(block, ['notam_id']), tagValue(block, ['id'])]
+    .find((value) => /^\d+$/.test(String(value ?? '').trim()));
   return {
-    id: tagValue(block, ['id', 'numero', 'notam_id', 'nof']) || fromRaw.id || null,
+    id: fromRaw.id || tagValue(block, ['numero', 'nof', 'id']) || null,
+    url: numericId
+      ? `https://aisweb.decea.mil.br/?i=notam&view=single&notam_id=${String(numericId).trim()}`
+      : null,
     start: start instanceof Date ? start.toISOString() : start,
     end: end instanceof Date ? end.toISOString() : end,
     schedule: tagValue(block, ['d', 'horario', 'schedule']) || fromRaw.schedule || null,

@@ -252,7 +252,9 @@ button { cursor: pointer; }
 .notam-note a { color: #1f5c4d; font-weight: 700; }
 .notam-item { margin: 10px 0 0 26px; padding: 10px 12px; border-left: 3px solid var(--orange); background: #fdf3ec; border-radius: 0 6px 6px 0; }
 .notam-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.notam-head strong { font-size: 12px; color: #8a3a10; }
+.notam-head strong, .notam-id { font-size: 12px; font-weight: 700; color: #8a3a10; }
+.notam-id { display: inline-flex; align-items: center; gap: 2px; text-decoration: none; }
+.notam-id:hover, .notam-id:focus-visible { text-decoration: underline; }
 .notam-head span { font-size: 10px; color: #7a6a5e; }
 .notam-item small { display: block; margin-top: 4px; font-size: 11px; color: #7a6a5e; }
 .notam-item p { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: #3d4742; overflow-wrap: anywhere; }

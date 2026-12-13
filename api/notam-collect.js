@@ -37,9 +37,15 @@ export default async function handler(req, res) {
     const icaos = [...new Set(rows.map((row) => row.icao))];
 
     const [last] = await sql`
-      SELECT max(fetched_at) AS last_at, count(*)::int AS total FROM notam_cache
+      SELECT max(fetched_at) AS last_at, count(*)::int AS total,
+        bool_or(payload::text LIKE '%"id"%' AND payload::text NOT LIKE '%"url"%') AS sem_url
+      FROM notam_cache
       WHERE icao = ANY(${icaos})`;
-    if (last?.last_at && last.total >= icaos.length
+    // Migração 13/12/2026: cache gravado antes do link direto por NOTAM
+    // (campo url) pode recoletar uma vez, sem esperar o intervalo mínimo.
+    const migracaoUrl = last?.sem_url
+      && new Date(last.last_at) < new Date('2026-12-14T03:00:00Z');
+    if (!migracaoUrl && last?.last_at && last.total >= icaos.length
       && Date.now() - new Date(last.last_at) < MIN_INTERVAL_MS) {
       return sendJson(res, 200, {
         collected: false, reason: 'coleta recente', lastAt: new Date(last.last_at).toISOString(),

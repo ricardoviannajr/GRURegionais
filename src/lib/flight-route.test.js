@@ -80,6 +80,6 @@ describe('operationDaysLabel', () => {
     const daily = [{ origin: ['A', 'SBAA'], destination: ['B', 'SBBB'], days: [0, 1, 2, 3, 4, 5, 6] }];
     expect(operationDaysLabel(daily, 'SBAA')).toBe('Diário');
     expect(operationDaysLabel(flights, 'SBAC')).toBeNull();
-    expect(operationDaysLabel([], 'SBAC')).toBeNull();
+    expect(operationDaysLabel([], 'SBAC')).toBe('Sem voo');
   });
 });

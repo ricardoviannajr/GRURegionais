@@ -9,11 +9,18 @@ export function formatNotamDate(value) {
   }) + ' UTC';
 }
 
-function NotamItem({ notam }) {
+export function notamHref(notam) {
+  return notam?.url || 'https://aisweb.decea.mil.br/?i=notam';
+}
+
+export function NotamItem({ notam }) {
   return (
     <article className="notam-item">
       <div className="notam-head">
-        <strong>{notam.id || 'NOTAM'}</strong>
+        <a className="notam-id" href={notamHref(notam)} target="_blank" rel="noreferrer"
+          title="Ver este NOTAM no AISWEB">
+          {notam.id || 'NOTAM'}<ArrowUpRight size={11} />
+        </a>
         <span>{formatNotamDate(notam.start)} → {formatNotamDate(notam.end)}</span>
       </div>
       {notam.schedule && <small>Horário: {notam.schedule}</small>}
