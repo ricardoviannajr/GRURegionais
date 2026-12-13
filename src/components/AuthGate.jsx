@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { changePassword, fetchCurrentUser, login, logout } from '../lib/auth.js';
 import brandLogo from '../../docs/docs_gru/gruregionais.png';
 
@@ -12,6 +13,20 @@ function AuthShell({ title, subtitle, children }) {
         {children}
       </section>
     </main>
+  );
+}
+
+export function PasswordField(props) {
+  const [visible, setVisible] = useState(false);
+  const label = visible ? 'Ocultar senha' : 'Mostrar senha';
+  return (
+    <span className="password-field">
+      <input {...props} type={visible ? 'text' : 'password'} />
+      <button type="button" className="password-toggle" aria-label={label}
+        aria-pressed={visible} title={label} onClick={() => setVisible(!visible)}>
+        {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+      </button>
+    </span>
   );
 }
 
@@ -42,7 +57,7 @@ function LoginForm({ onLogin }) {
             autoComplete="username" autoCapitalize="none" required />
         </label>
         <label>Senha
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+          <PasswordField value={password} onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password" required />
         </label>
         {error ? <span className="auth-error" role="alert">{error}</span> : null}
@@ -81,17 +96,17 @@ function ChangePasswordForm({ user, onChanged, onLogout }) {
       subtitle={`Olá, ${user.username}. No primeiro acesso, defina uma senha própria (mínimo de 8 caracteres).`}>
       <form className="auth-form" onSubmit={submit}>
         <label>Senha atual
-          <input type="password" value={currentPassword}
+          <PasswordField value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
             autoComplete="current-password" required />
         </label>
         <label>Nova senha
-          <input type="password" value={newPassword}
+          <PasswordField value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             autoComplete="new-password" minLength={8} required />
         </label>
         <label>Confirmar nova senha
-          <input type="password" value={confirmation}
+          <PasswordField value={confirmation}
             onChange={(e) => setConfirmation(e.target.value)}
             autoComplete="new-password" minLength={8} required />
         </label>
