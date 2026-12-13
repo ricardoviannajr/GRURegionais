@@ -46,6 +46,22 @@ Aplicação React para consulta dos 12 aeroportos regionais do AmpliAR e do term
 
 As etiquetas dos aeroportos usam vermelho para AP-1 e amarelo para AP-0. SBUF, SWKQ e SDH2 são classificados como AP-0 conforme a relação operacional informada.
 
+### Acesso e usuários
+
+O painel publicado exige login com usuário e senha. O primeiro usuário é o
+**admin**, criado no primeiro acesso com a senha inicial configurada na
+variável `INITIAL_PASSWORD` do ambiente (nunca versionada). Somente o admin
+concede acesso, pelo botão **Usuários** no cabeçalho: cada usuário novo entra
+com a mesma senha inicial e é obrigado a trocá-la no primeiro acesso. O admin
+também pode resetar a senha (volta à inicial, com troca obrigatória),
+desativar ou excluir acessos.
+
+A autenticação roda em Vercel Function (`api/auth.js`), com usuários
+persistidos em Vercel Blob privado e senhas com hash scrypt + salt. Variáveis
+necessárias: `AUTH_SECRET`, `INITIAL_PASSWORD` e `BLOB_READ_WRITE_TOKEN`
+(ver `.env.example`). Observação: o login protege a interface do painel; os
+dados exibidos continuam no bundle da aplicação.
+
 ### Executar localmente
 
 ```bash

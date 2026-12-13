@@ -23,7 +23,7 @@ STATUS: PAINEL WEB REGIONAL IMPLEMENTADO
 - Colaboradores reposicionados para aparecerem imediatamente acima do investimento estimado.
 - Cadastro de 24 colaboradores com lotação/função identificadas e exibidas por aeroporto; Humberto e Lucas Luz em Garanhuns, Pedro em Paulo Afonso.
 - Cadastro de 17 trechos aéreos na seção “Voos”, antes do AISWEB; cada ficha mostra apenas trechos associados ao ICAO e mantém a lista vazia sem voos. Horários sem data informada.
-- Por ser um painel estático sem autenticação, itinerários, dados pessoais e detalhes operacionais sensíveis do DOCX não são incluídos.
+- Itinerários, dados pessoais e detalhes operacionais sensíveis do DOCX não são incluídos no painel.
 - Popup alterna a camada do mapa entre ruas Esri e imagem de satélite, centralizando o aeroporto; tile de Paulo Afonso validado com HTTP 200.
 - Corrigida colisão entre ícone lucide `Map` e o construtor global `Map` no módulo do mapa; teste de importação evita falha de inicialização.
 - Cabeçalho usa `docs/docs_gru/gruregionais.png` como wordmark oficial.
@@ -32,3 +32,4 @@ STATUS: PAINEL WEB REGIONAL IMPLEMENTADO
 - Rodapé sem contagem redundante; layout bloqueia rolagem da página e mantém rolagem vertical no painel lateral em telas estreitas.
 - A ficha não inclui edição de status ou observações; o painel permanece dedicado a AISWEB, equipe, investimento e clima.
 - `npm test`, `npm run build` e `npm audit` aprovados após atualização do Vitest.
+- Login com usuário e senha implementado: Vercel Function `api/auth.js`, usuários em Blob privado, hash scrypt, cookie de sessão assinado (12h), lockout após 5 falhas. Admin é o primeiro usuário (bootstrap com `INITIAL_PASSWORD` da env); só o admin cria acessos pela área Usuários; cada usuário novo entra com a senha inicial e troca no primeiro acesso. Login protege a interface; dados seguem no bundle/repo público.

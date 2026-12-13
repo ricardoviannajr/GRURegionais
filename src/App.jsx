@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import { RadioTower } from 'lucide-react';
+import { AdminUsers } from './components/AdminUsers.jsx';
 import { AirportPanel } from './components/AirportPanel.jsx';
+import { AuthGate } from './components/AuthGate.jsx';
 import { RegionalMap } from './components/RegionalMap.jsx';
 import { allAirports, airports } from './data/airports.js';
 import { fetchWeather } from './lib/weather.js';
 import brandLogo from '../docs/docs_gru/gruregionais.png';
 
-export function App() {
+function Panel({ user, onLogout }) {
+  const [showUsers, setShowUsers] = useState(false);
   const [selectedId, setSelectedId] = useState(airports[0].id);
   const [weather, setWeather] = useState({ loading: true, data: null, error: '' });
   const selectedAirport = allAirports.find((airport) => airport.id === selectedId) ?? null;
@@ -43,6 +46,13 @@ export function App() {
           <img className="brand-logo" src={brandLogo} alt="GRU Regionais" />
         </div>
         <div className="network-status"><RadioTower size={15} /> <span>12 AEROPORTOS</span><i /></div>
+        <div className="session-actions">
+          <span>{user.username}</span>
+          {user.role === 'admin' ? (
+            <button type="button" onClick={() => setShowUsers(true)}>Usuários</button>
+          ) : null}
+          <button type="button" onClick={onLogout}>Sair</button>
+        </div>
       </header>
 
       <nav className="airport-selector" aria-label="Selecionar aeroporto">
@@ -83,9 +93,17 @@ export function App() {
           onSelect={setSelectedId}
         />
       </section>
+      {showUsers ? <AdminUsers onClose={() => setShowUsers(false)} /> : null}
       <footer className="app-footer">
         <span>GESTÃO DE AEROPORTOS REGIONAIS</span>
       </footer>
     </main>
+  );
+}
+export function App() {
+  return (
+    <AuthGate>
+      {(user, onLogout) => <Panel user={user} onLogout={onLogout} />}
+    </AuthGate>
   );
 }
