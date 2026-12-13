@@ -223,28 +223,20 @@ button { cursor: pointer; }
   .admin-user-actions { justify-content: flex-start; }
 }
 
-.loading-shell { min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: linear-gradient(180deg, #eef5f2, #fff); }
-.loading-card { width: min(420px, 100%); text-align: center; padding: 28px 24px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 45px rgba(37, 41, 39, .08); }
-.loading-card h1 { margin: 14px 0 6px; font-size: 20px; color: var(--ink); }
-.loading-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.takeoff-scene { width: 100%; height: auto; }
-.takeoff-sun { fill: #ffb25e; }
-.takeoff-cloud { stroke: #c8d8d2; stroke-width: 5; stroke-linecap: round; animation: cloud-drift 5s ease-in-out infinite alternate; }
-.takeoff-cloud-late { animation-delay: -2.5s; }
-.takeoff-tower, .takeoff-terminal { fill: none; stroke: var(--green); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
-.takeoff-path { fill: none; stroke: var(--orange); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .75; }
-.takeoff-plane { fill: var(--orange-dark); offset-path: path('M96 142C150 138 210 112 282 48'); offset-rotate: auto; animation: takeoff 3.2s ease-in-out infinite; }
-.takeoff-runway { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
-.takeoff-runway-marks { stroke: #b9c4bf; stroke-width: 4; stroke-linecap: round; }
-.loading-bar { height: 6px; margin: 20px auto 0; max-width: 240px; overflow: hidden; border-radius: 999px; background: #e7efeb; }
-.loading-bar span { display: block; height: 100%; width: 40%; border-radius: inherit; background: var(--orange); animation: loading-slide 1.4s ease-in-out infinite; }
-.loading-actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
-.loading-actions button { border: 0; border-radius: 10px; padding: 11px 18px; background: var(--green); color: #fff; font-weight: 700; cursor: pointer; }
-.loading-actions .loading-secondary { background: #eef2f0; color: var(--ink); }
-@keyframes takeoff { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-@keyframes cloud-drift { from { transform: translateX(-5px); } to { transform: translateX(7px); } }
+.loading-shell { position: relative; min-height: 100dvh; display: grid; place-items: end center; overflow: hidden; background: #10201c; }
+.loading-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; animation: loading-kenburns 14s ease-in-out infinite alternate; }
+.loading-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 26, 22, .18) 0%, rgba(10, 26, 22, 0) 38%, rgba(8, 22, 19, .72) 78%, rgba(6, 18, 15, .92) 100%); }
+.loading-content { position: relative; width: min(560px, 100%); padding: 28px 24px calc(34px + env(safe-area-inset-bottom)); text-align: center; color: #fff; }
+.loading-eyebrow { margin: 0 0 10px; font-size: 10px; font-weight: 700; letter-spacing: .22em; color: #ffb37e; }
+.loading-content h1 { margin: 0 0 8px; font-size: clamp(26px, 6vw, 38px); font-weight: 700; line-height: 1.12; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
+.loading-content p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .88); }
+.loading-bar { height: 5px; margin: 22px auto 0; max-width: 300px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .28); }
+.loading-bar span { display: block; height: 100%; width: 40%; border-radius: inherit; background: linear-gradient(90deg, var(--orange), #ffb37e); animation: loading-slide 1.4s ease-in-out infinite; }
+.loading-actions { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+.loading-actions button { border: 0; border-radius: 999px; padding: 12px 22px; background: var(--orange); color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(217, 79, 22, .4); }
+.loading-actions .loading-secondary { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: none; backdrop-filter: blur(6px); }
+@keyframes loading-kenburns { from { transform: scale(1.02) translateY(0); } to { transform: scale(1.12) translateY(-1.5%); } }
 @keyframes loading-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(280%); } }
 @media (prefers-reduced-motion: reduce) {
-  .takeoff-plane, .takeoff-cloud, .loading-bar span { animation: none; }
-  .takeoff-plane { offset-distance: 55%; opacity: 1; }
+  .loading-bg, .loading-bar span { animation: none; }
 }

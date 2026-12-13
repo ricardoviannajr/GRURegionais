@@ -14,7 +14,8 @@ function DataLine({ label, value, icon: Icon }) {
 }
 
 function WeatherCard({ weather }) {
-  if (weather.loading) return <div className="weather-card weather-muted"><CloudSun size={18} /> Consultando condições locais...</div>;
+  // Na transição loading -> painel o clima ainda não foi buscado (data null).
+  if (weather.loading || !weather.data) return <div className="weather-card weather-muted"><CloudSun size={18} /> Consultando condições locais...</div>;
   if (weather.error) return <div className="weather-card weather-muted"><CloudSun size={18} /> {weather.error}</div>;
   const current = weather.data;
   return (

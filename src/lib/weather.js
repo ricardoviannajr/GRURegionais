@@ -37,5 +37,6 @@ export async function fetchWeather(airport, signal) {
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error('Não foi possível consultar o clima agora.');
   const data = await response.json();
+  if (!data.current) throw new Error('Clima indisponível no momento.');
   return data.current;
 }
