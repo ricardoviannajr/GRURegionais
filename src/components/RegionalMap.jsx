@@ -1,24 +1,40 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
+import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { LocateFixed, Map as MapIcon, MapPinned, Satellite } from 'lucide-react';
 import { describeWeatherCode } from '../lib/weather.js';
 
 const markerIcons = new Map();
 
-function getAirportIcon(code, apClass, selected) {
+function getAirportIcon(code, apClass, selected, detailed) {
   const markerClass = apClass ? `marker-${apClass.toLowerCase().replace('-', '')}` : 'marker-gru';
   const selectedClass = selected ? ' marker-selected' : '';
-  const key = `${markerClass}:${selectedClass}:${code}`;
+  const key = `${markerClass}:${selectedClass}:${detailed ? code : 'dot'}`;
   if (!markerIcons.has(key)) {
-    markerIcons.set(key, L.divIcon({
-      className: 'airport-marker-wrap',
-      html: `<span class="airport-marker ${markerClass}${selectedClass}">${code}</span>`,
-      iconSize: [46, 26],
-      iconAnchor: [23, 13],
-    }));
+    markerIcons.set(key, detailed
+      ? L.divIcon({
+        className: 'airport-marker-wrap',
+        html: `<span class="airport-marker ${markerClass}${selectedClass}">${code}</span>`,
+        iconSize: [46, 26],
+        iconAnchor: [23, 13],
+      })
+      : L.divIcon({
+        className: 'airport-marker-wrap',
+        html: `<span class="airport-dot ${markerClass}${selectedClass}"></span>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+      }));
   }
   return markerIcons.get(key);
+}
+
+function ZoomTracker({ onZoom }) {
+  const map = useMapEvents({
+    zoomend: () => onZoom(map.getZoom()),
+    load: () => onZoom(map.getZoom()),
+  });
+  useEffect(() => { onZoom(map.getZoom()); }, [map, onZoom]);
+  return null;
 }
 
 function MapFocus({ airport, bounds }) {
@@ -33,9 +49,9 @@ function MapFocus({ airport, bounds }) {
   }, [airport, bounds, map]);
   useEffect(() => {
     const focusAirport = (event) => {
-      const { latitude, longitude } = event.detail ?? {};
+      const { latitude, longitude, zoom } = event.detail ?? {};
       if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
-        map.setView([latitude, longitude], 13, { animate: false });
+        map.flyTo([latitude, longitude], Number.isFinite(zoom) ? zoom : 13, { duration: 0.7 });
       }
     };
     document.addEventListener('map-focus-airport', focusAirport);
@@ -80,11 +96,19 @@ function PopupContent({ airport, weather, isRegional, satellite, onToggleSatelli
 
 export function RegionalMap({ airports, selectedId, weather, onSelect }) {
   const [satellite, setSatellite] = useState(false);
+  const [zoom, setZoom] = useState(4);
   const selected = airports.find((airport) => airport.id === selectedId);
   const airportBounds = useMemo(
     () => L.latLngBounds(airports.map((airport) => [airport.latitude, airport.longitude])),
     [airports],
   );
+
+  function selectAirport(airport) {
+    onSelect(airport.aisweb ? airport.id : 'gru');
+    document.dispatchEvent(new CustomEvent('map-focus-airport', {
+      detail: { latitude: airport.latitude, longitude: airport.longitude, zoom: 6 },
+    }));
+  }
 
   function toggleSatellite(airport) {
     setSatellite((current) => !current);
@@ -100,7 +124,25 @@ export function RegionalMap({ airports, selectedId, weather, onSelect }) {
         <div><MapPinned size={17} /><span>COBERTURA NACIONAL</span></div>
         <button type="button" title="Centralizar aeroporto selecionado" aria-label="Centralizar aeroporto selecionado" onClick={() => document.dispatchEvent(new CustomEvent('map-focus-selected'))}><LocateFixed size={16} /></button>
       </div>
-      <MapContainer bounds={airportBounds} boundsOptions={{ padding: [50, 50] }} scrollWheelZoom className="regional-map">
+      <nav className="airport-selector" aria-label="Selecionar aeroporto">
+        {airports.map((airport) => {
+          const code = airport.aisweb?.icao_aisweb ?? airport.icao;
+          const active = airport.id === selectedId;
+          return (
+            <button
+              key={airport.id}
+              type="button"
+              className={active ? 'airport-chip airport-chip-active' : 'airport-chip'}
+              aria-pressed={active}
+              onClick={() => selectAirport(airport)}
+            >
+              <strong>{code}</strong>
+              <span>{airport.cidade}</span>
+            </button>
+          );
+        })}
+      </nav>
+      <MapContainer bounds={airportBounds} boundsOptions={{ padding: [24, 24] }} scrollWheelZoom className="regional-map">
         {satellite ? (
           <TileLayer
             key="satellite"
@@ -115,6 +157,7 @@ export function RegionalMap({ airports, selectedId, weather, onSelect }) {
           />
         )}
         <MapFocus airport={selected} bounds={airportBounds} />
+        <ZoomTracker onZoom={setZoom} />
         {airports.map((airport) => {
           const isRegional = Boolean(airport.aisweb);
           const icao = airport.aisweb?.icao_aisweb ?? airport.icao;
@@ -122,8 +165,9 @@ export function RegionalMap({ airports, selectedId, weather, onSelect }) {
             <Marker
               key={airport.id}
               position={[airport.latitude, airport.longitude]}
-              icon={getAirportIcon(icao, isRegional ? airport.apClass : null, airport.id === selectedId)}
+              icon={getAirportIcon(icao, isRegional ? airport.apClass : null, airport.id === selectedId, airport.id === selectedId || zoom >= 6)}
               title={`${icao} · ${airport.apClass ?? ''} · ${airport.aeroporto} (${airport.iata})`}
+              zIndexOffset={airport.id === selectedId ? 1000 : 0}
               bubblingMouseEvents={false}
               eventHandlers={{
                 click: (event) => {

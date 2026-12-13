@@ -7,6 +7,7 @@ vi.mock('react-leaflet', () => ({
   Popup: () => null,
   TileLayer: () => null,
   useMap: vi.fn(),
+  useMapEvents: vi.fn(),
 }));
 
 import { RegionalMap } from './RegionalMap.jsx';

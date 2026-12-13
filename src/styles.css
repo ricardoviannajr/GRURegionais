@@ -117,10 +117,17 @@ button { cursor: pointer; }
 .map-heading > div svg { color: var(--orange); }
 .map-heading button { width: 36px; color: #47524c; border-radius: 3px; pointer-events: auto; }
 .map-heading button:hover { color: var(--orange-dark); }
+.airport-selector { position: absolute; z-index: 500; top: 59px; left: 58px; right: 18px; display: none; gap: 6px; overflow-x: auto; padding: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x; }
+.airport-selector::-webkit-scrollbar { display: none; }
+.airport-chip { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 10px; color: #4c5651; background: #fffffff2; border: 1px solid #e4e8e4; border-radius: 999px; box-shadow: 0 2px 8px #1e30261a; font-size: 9px; }
+.airport-chip strong { color: var(--orange-dark); font-size: 10px; letter-spacing: .04em; }
+.airport-chip-active { color: #fff; background: var(--green); border-color: var(--green); }
+.airport-chip-active strong { color: #fff; }
 .regional-map { width: 100%; height: 100%; background: #e8eee8; }
 .leaflet-container { font-family: 'Open Sans', sans-serif; }
 .airport-marker-wrap { background: transparent; border: 0; }
 .airport-marker { display: grid; place-items: center; width: 46px; height: 26px; border: 1px solid #fff; border-radius: 3px; box-shadow: 0 1px 5px #13221d70; font-size: 8px; font-weight: 700; }
+.airport-dot { display: block; width: 14px; height: 14px; margin: 4px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 5px #13221d70; }
 .marker-gru { color: #fff; background: #2d7765; }
 .marker-selected { box-shadow: 0 0 0 3px #25292780, 0 1px 5px #13221d70; }
 .leaflet-popup-content-wrapper { border-radius: 4px; }
@@ -156,6 +163,10 @@ button { cursor: pointer; }
   .workspace { flex: 1 1 0; flex-direction: column-reverse; min-height: 0; overflow: hidden; }
   .map-panel { flex: 0 0 clamp(180px, 38dvh, 360px); width: 100%; min-height: 0; }
   .airport-panel { width: 100%; flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: 18px 19px 20px; border-right: 0; }
+  .map-heading { top: 10px; left: 52px; right: 10px; }
+  .airport-selector { display: flex; top: 52px; left: 10px; right: 10px; }
+  .airport-chip { min-height: 38px; padding: 8px 12px; font-size: 10px; }
+  .airport-marker { width: 38px; height: 22px; margin: 2px 4px; font-size: 7px; }
   .map-caption { bottom: 42px; right: 10px; }
   .map-legend { left: 10px; bottom: 12px; }
   .app-footer { height: auto; min-height: 30px; padding: 8px 11px; font-size: 7px; }
