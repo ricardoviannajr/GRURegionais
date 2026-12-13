@@ -36,10 +36,11 @@ describe('database row mapping', () => {
     expect(rowToFlight({
       origin_name: 'Alfa', origin_icao: 'SBAA', destination_name: 'Beta',
       destination_icao: 'SBBB', airline: 'Azul', aircraft: 'ATR', number: 'AD 1',
-      departure: '08:00', arrival: '09:00',
+      departure: '08:00', arrival: '09:00', days: 'seg,qua,sex',
     })).toEqual({
       origin: ['Alfa', 'SBAA'], destination: ['Beta', 'SBBB'], airline: 'Azul',
       aircraft: 'ATR', number: 'AD 1', departure: '08:00', arrival: '09:00',
+      days: 'seg,qua,sex',
     });
   });
 });

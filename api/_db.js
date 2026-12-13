@@ -57,9 +57,11 @@ const SCHEMA = [
     number TEXT NOT NULL,
     departure TEXT NOT NULL,
     arrival TEXT NOT NULL,
+    days TEXT,
     sort_order INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (number, origin_icao, destination_icao, departure)
   )`,
+  `ALTER TABLE flights ADD COLUMN IF NOT EXISTS days TEXT`,
   `CREATE TABLE IF NOT EXISTS notam_cache (
     icao TEXT PRIMARY KEY,
     payload JSONB NOT NULL,
@@ -125,5 +127,6 @@ export function rowToFlight(row) {
     number: row.number,
     departure: row.departure,
     arrival: row.arrival,
+    days: row.days ?? null,
   };
 }

@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { flightDaysLabel } from '../lib/flight-route.js';
 import { flightsForAirport } from '../lib/panel-data.js';
 
 export function FlightSchedule({ airportIcao, flights }) {
@@ -6,7 +7,10 @@ export function FlightSchedule({ airportIcao, flights }) {
 
   return (
     <section className="flight-section">
-      <div className="section-title"><span>VOOS INFORMADOS</span><small>SEM DATA</small></div>
+      <div className="section-title"><span>VOOS PROGRAMADOS</span><small>MALHA REGULAR</small></div>
+      {airportFlights.length === 0 && (
+        <p className="flight-note">Sem voo regular confirmado para este aeroporto.</p>
+      )}
       <ul className="flight-list">
         {airportFlights.map((flight, index) => (
           <li className="flight-row" key={`${flight.number}-${flight.departure}-${index}`}>
@@ -19,7 +23,10 @@ export function FlightSchedule({ airportIcao, flights }) {
               <span><strong>{flight.number}</strong> · {flight.airline}</span>
               <time>{flight.departure}–{flight.arrival}</time>
             </div>
-            <small className="flight-aircraft">{flight.aircraft}</small>
+            <small className="flight-aircraft">
+              {flightDaysLabel(flight) ?? 'Dias a confirmar'}
+              {flight.aircraft ? ` · ${flight.aircraft}` : ''}
+            </small>
           </li>
         ))}
       </ul>

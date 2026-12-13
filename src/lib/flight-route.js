@@ -5,6 +5,9 @@ export const EXTERNAL_AIRPORTS = {
   SBFZ: { cidade: 'Fortaleza', latitude: -3.776, longitude: -38.533 },
   SBRF: { cidade: 'Recife', latitude: -8.127, longitude: -34.923 },
   SBSV: { cidade: 'Salvador', latitude: -12.909, longitude: -38.323 },
+  SBKP: { cidade: 'Viracopos', latitude: -23.007, longitude: -47.134 },
+  SBBR: { cidade: 'Brasília', latitude: -15.869, longitude: -47.920 },
+  SBPJ: { cidade: 'Palmas', latitude: -10.291, longitude: -48.357 },
 };
 
 const DAY_LABELS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -94,6 +97,14 @@ function parseDays(value) {
     const key = String(item).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return key in DAY_ALIASES ? DAY_ALIASES[key] : null;
   }).filter((day) => day !== null);
+}
+
+export function flightDaysLabel(flight) {
+  const days = new Set(parseDays(flight?.days ?? flight?.dias ?? flight?.weekdays));
+  if (days.size === 0) return null;
+  if (days.size === 7) return 'Diário';
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  return order.filter((day) => days.has(day)).map((day) => DAY_LABELS[day]).join(' · ');
 }
 
 export function operationDaysLabel(flights, icao) {

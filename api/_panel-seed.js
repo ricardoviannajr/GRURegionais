@@ -36,14 +36,16 @@ export async function seedPanelData(sql, seed) {
   for (const [index, flight] of seed.flights.entries()) {
     await sql`
       INSERT INTO flights (origin_name, origin_icao, destination_name, destination_icao,
-        airline, aircraft, number, departure, arrival, sort_order)
+        airline, aircraft, number, departure, arrival, days, sort_order)
       VALUES (${flight.origin[0]}, ${flight.origin[1]}, ${flight.destination[0]},
         ${flight.destination[1]}, ${flight.airline}, ${flight.aircraft ?? null},
-        ${flight.number}, ${flight.departure}, ${flight.arrival}, ${index})
+        ${flight.number}, ${flight.departure}, ${flight.arrival},
+        ${flight.days ?? null}, ${index})
       ON CONFLICT (number, origin_icao, destination_icao, departure) DO UPDATE SET
         origin_name = EXCLUDED.origin_name, destination_name = EXCLUDED.destination_name,
         airline = EXCLUDED.airline, aircraft = EXCLUDED.aircraft,
-        arrival = EXCLUDED.arrival, sort_order = EXCLUDED.sort_order`;
+        arrival = EXCLUDED.arrival, days = EXCLUDED.days,
+        sort_order = EXCLUDED.sort_order`;
   }
 }
 
