@@ -46,7 +46,9 @@ export function App() {
       </header>
 
       <nav className="airport-selector" aria-label="Selecionar aeroporto">
-        {airports.map((airport) => {
+        {[...airports]
+          .sort((a, b) => a.aisweb.icao_aisweb.localeCompare(b.aisweb.icao_aisweb))
+          .map((airport) => {
           const active = airport.id === selectedId;
           return (
             <button
