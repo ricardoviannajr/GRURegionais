@@ -4,15 +4,28 @@ import { AdminUsers } from './components/AdminUsers.jsx';
 import { AirportPanel } from './components/AirportPanel.jsx';
 import { AuthGate } from './components/AuthGate.jsx';
 import { RegionalMap } from './components/RegionalMap.jsx';
-import { allAirports, airports } from './data/airports.js';
+import { fetchPanelData, sortAirportsByIcao } from './lib/panel-data.js';
 import { fetchWeather } from './lib/weather.js';
 import brandLogo from '../docs/docs_gru/gruregionais.png';
 
 function Panel({ user, onLogout }) {
   const [showUsers, setShowUsers] = useState(false);
-  const [selectedId, setSelectedId] = useState(airports[0].id);
+  const [panelData, setPanelData] = useState(null);
+  const [dataError, setDataError] = useState('');
+  const [selectedId, setSelectedId] = useState(null);
+  const airports = panelData?.airports ?? [];
+  const allAirports = panelData?.gruAirport ? [...airports, panelData.gruAirport] : airports;
   const [weather, setWeather] = useState({ loading: true, data: null, error: '' });
   const selectedAirport = allAirports.find((airport) => airport.id === selectedId) ?? null;
+
+  useEffect(() => {
+    fetchPanelData()
+      .then((data) => {
+        setPanelData(data);
+        setSelectedId(data.airports[0]?.id ?? null);
+      })
+      .catch((error) => setDataError(error.message));
+  }, []);
 
   useEffect(() => {
     if (!selectedAirport) {
@@ -56,9 +69,7 @@ function Panel({ user, onLogout }) {
       </header>
 
       <nav className="airport-selector" aria-label="Selecionar aeroporto">
-        {[...airports]
-          .sort((a, b) => a.aisweb.icao_aisweb.localeCompare(b.aisweb.icao_aisweb))
-          .map((airport) => {
+        {sortAirportsByIcao(airports).map((airport) => {
           const active = airport.id === selectedId;
           return (
             <button
@@ -80,10 +91,12 @@ function Panel({ user, onLogout }) {
           <AirportPanel
             airport={selectedAirport}
             weather={weather}
+            collaborators={panelData?.collaborators ?? []}
+            flights={panelData?.flights ?? []}
           />
         ) : (
           <aside className="airport-panel airport-panel-empty" aria-label="Ficha do aeroporto">
-            <span>Selecione um aeroporto regional no mapa.</span>
+            <span>{dataError || (panelData ? 'Selecione um aeroporto regional no mapa.' : 'Carregando dados do painel…')}</span>
           </aside>
         )}
         <RegionalMap

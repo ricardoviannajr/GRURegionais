@@ -2,3 +2,5 @@ node_modules/
 dist/
 coverage/
 .DS_Store
+# Seed local de migração Neon (dados fora do Git; remover após popular o banco)
+api/_seed-data.js

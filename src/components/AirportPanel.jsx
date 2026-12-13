@@ -33,7 +33,7 @@ function WeatherCard({ weather }) {
   );
 }
 
-export function AirportPanel({ airport, weather }) {
+export function AirportPanel({ airport, weather, collaborators, flights }) {
   const isRegional = Boolean(airport.aisweb);
   const aisweb = airport.aisweb;
   const icao = aisweb?.icao_aisweb ?? airport.icao;
@@ -52,12 +52,12 @@ export function AirportPanel({ airport, weather }) {
         <h2>{airport.cidade}<span> · {airport.uf}</span></h2>
         <p>{airport.aeroporto}</p>
         <div className="airport-location"><MapPin size={14} /> {airport.regiao} <span>·</span> {airport.perfil}</div>
-        {isRegional && <CollaboratorSection airportIata={airport.iata} />}
+        {isRegional && <CollaboratorSection airportIata={airport.iata} collaborators={collaborators} />}
         {isRegional && <div className="investment">INVESTIMENTO ESTIMADO <strong>{(airport.investimento_estimado_brl / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi</strong></div>}
       </div>
 
       <WeatherCard weather={weather} />
-      {isRegional && <FlightSchedule airportIcao={icao} />}
+      {isRegional && <FlightSchedule airportIcao={icao} flights={flights} />}
 
       <section className="data-section">
         <div className="section-title"><span>INFORMAÇÕES AISWEB</span><a href="https://aisweb.decea.mil.br/" target="_blank" rel="noreferrer" aria-label="Abrir AISWEB"><ArrowUpRight size={14} /></a></div>

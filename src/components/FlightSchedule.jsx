@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react';
-import { flightsForAirport } from '../data/flights.js';
+import { flightsForAirport } from '../lib/panel-data.js';
 
-export function FlightSchedule({ airportIcao }) {
-  const airportFlights = flightsForAirport(airportIcao);
+export function FlightSchedule({ airportIcao, flights }) {
+  const airportFlights = flightsForAirport(flights, airportIcao);
 
   return (
     <section className="flight-section">

@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/blob": "^2.9.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.468.0",

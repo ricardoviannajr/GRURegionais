@@ -56,11 +56,20 @@ com a mesma senha inicial e é obrigado a trocá-la no primeiro acesso. O admin
 também pode resetar a senha (volta à inicial, com troca obrigatória),
 desativar ou excluir acessos.
 
-A autenticação roda em Vercel Function (`api/auth.js`), com usuários
-persistidos em Vercel Blob privado e senhas com hash scrypt + salt. Variáveis
-necessárias: `AUTH_SECRET`, `INITIAL_PASSWORD` e `BLOB_READ_WRITE_TOKEN`
-(ver `.env.example`). Observação: o login protege a interface do painel; os
-dados exibidos continuam no bundle da aplicação.
+A autenticação roda em Vercel Function (`api/auth.js`), com senhas em hash
+scrypt + salt. Usuários e dados do painel (aeroportos, colaboradores e voos)
+ficam no **Neon (Postgres)**, provisionado pela integração de marketplace da
+Vercel, que injeta `DATABASE_URL` no projeto. O frontend busca os dados em
+`api/data.js` somente após o login; nenhum dado de colaborador, voo ou
+aeroporto vai no bundle. Variáveis necessárias: `DATABASE_URL`,
+`AUTH_SECRET` e `INITIAL_PASSWORD` (ver `.env.example`;
+`BLOB_READ_WRITE_TOKEN` é usado só na migração única dos usuários legados).
+
+Seed idempotente dos dados do painel (lê `api/_seed-data.js`, arquivo local
+fora do Git): `DATABASE_URL=... node scripts/seed-neon.mjs`. Sem o seed
+manual, o primeiro acesso autenticado popula as tabelas a partir do mesmo
+arquivo incluído no deploy de migração; depois de popular, ele deve sair do
+deploy.
 
 ### Executar localmente
 

@@ -1,7 +1,7 @@
-import { collaboratorsForAirport } from '../data/collaborators.js';
+import { collaboratorsForAirport } from '../lib/panel-data.js';
 
-export function CollaboratorSection({ airportIata }) {
-  const airportStaff = collaboratorsForAirport(airportIata);
+export function CollaboratorSection({ airportIata, collaborators }) {
+  const airportStaff = collaboratorsForAirport(collaborators, airportIata);
 
   return (
     <section className="collaborator-section">

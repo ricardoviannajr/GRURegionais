@@ -1,4 +1,3 @@
-import { get, put } from '@vercel/blob';
 import {
   createUserRecord,
   hashPassword,
@@ -10,29 +9,9 @@ import {
   validateNewPassword,
   validateUsername,
   verifyPassword,
-  verifyToken,
 } from './_auth-core.js';
-
-const USERS_PATH = 'auth/users.json';
-const COOKIE_NAME = 'gru_session';
-
-function sendJson(res, status, body) {
-  res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-}
-
-function sessionCookie(token) {
-  const maxAge = token ? 12 * 60 * 60 : 0;
-  return `${COOKIE_NAME}=${token ?? ''}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
-}
-
-function readCookie(req) {
-  const header = req.headers?.cookie ?? '';
-  const part = header.split(';').map((item) => item.trim())
-    .find((item) => item.startsWith(`${COOKIE_NAME}=`));
-  return part ? decodeURIComponent(part.slice(COOKIE_NAME.length + 1)) : null;
-}
+import { currentUser, sendJson, sessionCookie } from './_session.js';
+import { loadUsers, saveUsers } from './_users.js';
 
 async function readBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -42,41 +21,8 @@ async function readBody(req) {
   return text ? JSON.parse(text) : {};
 }
 
-async function loadUsers() {
-  try {
-    // Sem cache: cadastro de usuários exige leitura sempre atualizada.
-    const result = await get(USERS_PATH, { access: 'private', useCache: false });
-    if (!result || result.statusCode !== 200) return [];
-    const text = await new Response(result.stream).text();
-    const parsed = JSON.parse(text);
-    return Array.isArray(parsed.users) ? parsed.users : [];
-  } catch (error) {
-    if (error?.name === 'BlobNotFoundError') return [];
-    throw error;
-  }
-}
-
-async function saveUsers(users) {
-  await put(USERS_PATH, JSON.stringify({ users }), {
-    access: 'private',
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    contentType: 'application/json',
-    cacheControlMaxAge: 0,
-  });
-}
-
 function findUser(users, username) {
   return users.find((user) => user.username === username) ?? null;
-}
-
-function currentUser(req, users) {
-  const payload = verifyToken(readCookie(req), process.env.AUTH_SECRET);
-  if (!payload) return null;
-  const user = findUser(users, payload.sub);
-  if (!user || user.active === false) return null;
-  if ((user.tokenVersion ?? 1) !== payload.tv) return null;
-  return user;
 }
 
 function requireAdmin(req, res, users) {
