@@ -3,6 +3,7 @@ import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from 're
 import L from 'leaflet';
 import { LocateFixed, Map as MapIcon, MapPinned, Satellite } from 'lucide-react';
 import { describeWeatherCode } from '../lib/weather.js';
+import { FlightRouteAnimation } from './FlightRouteAnimation.jsx';
 
 const markerIcons = new Map();
 
@@ -94,7 +95,7 @@ function PopupContent({ airport, weather, isRegional, satellite, onToggleSatelli
   );
 }
 
-export function RegionalMap({ airports, selectedId, weather, onSelect }) {
+export function RegionalMap({ airports, selectedId, weather, flights, onSelect }) {
   const [satellite, setSatellite] = useState(false);
   const [zoom, setZoom] = useState(4);
   const selected = airports.find((airport) => airport.id === selectedId);
@@ -135,6 +136,7 @@ export function RegionalMap({ airports, selectedId, weather, onSelect }) {
         )}
         <MapFocus airport={selected} bounds={airportBounds} />
         <ZoomTracker onZoom={setZoom} />
+        <FlightRouteAnimation airports={airports} selected={selected} flights={flights} />
         {airports.map((airport) => {
           const isRegional = Boolean(airport.aisweb);
           const icao = airport.aisweb?.icao_aisweb ?? airport.icao;

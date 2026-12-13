@@ -120,6 +120,7 @@ function Panel({ user, onLogout }) {
             airports={allAirports}
             selectedId={selectedId}
             weather={weather}
+            flights={panelData?.flights ?? []}
             onSelect={setSelectedId}
           />
         ) : (
