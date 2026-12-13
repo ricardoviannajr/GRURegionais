@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { MapPinned, RadioTower } from 'lucide-react';
+import { MapPinned } from 'lucide-react';
 import { AdminUsers } from './components/AdminUsers.jsx';
 import { AviationLoading } from './components/AviationLoading.jsx';
 import { AirportPanel } from './components/AirportPanel.jsx';
 import { AuthGate } from './components/AuthGate.jsx';
 import { RegionalMap } from './components/RegionalMap.jsx';
+import { StatusIndicator } from './components/StatusIndicator.jsx';
 import { fetchPanelData, sortAirportsByIcao } from './lib/panel-data.js';
 import { fetchWeather } from './lib/weather.js';
 import brandLogo from '../docs/docs_gru/gruregionais.png';
@@ -18,6 +19,7 @@ function Panel({ user, onLogout }) {
   const airports = panelData?.airports ?? [];
   const allAirports = panelData?.gruAirport ? [...airports, panelData.gruAirport] : airports;
   const [weather, setWeather] = useState({ loading: true, data: null, error: '' });
+  const [weatherAt, setWeatherAt] = useState(null);
   const selectedAirport = allAirports.find((airport) => airport.id === selectedId) ?? null;
 
   useEffect(() => {
@@ -42,7 +44,7 @@ function Panel({ user, onLogout }) {
     const controller = new AbortController();
     setWeather({ loading: true, data: null, error: '' });
     fetchWeather(selectedAirport, controller.signal)
-      .then((data) => setWeather({ loading: false, data, error: '' }))
+      .then((data) => { setWeather({ loading: false, data, error: '' }); setWeatherAt(new Date().toISOString()); })
       .catch((error) => {
         if (error.name !== 'AbortError') {
           setWeather({ loading: false, data: null, error: 'Clima indisponível. Verifique a conexão.' });
@@ -74,7 +76,7 @@ function Panel({ user, onLogout }) {
         <div className="brand-lockup">
           <img className="brand-logo" src={brandLogo} alt="GRU Regionais" />
         </div>
-        <div className="network-status"><RadioTower size={15} /> <span>12 AEROPORTOS</span><i /></div>
+        <StatusIndicator meta={panelData.meta} weatherAt={weatherAt} />
         <div className="session-actions">
           <span>{user.username}</span>
           {user.role === 'admin' ? (

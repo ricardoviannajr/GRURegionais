@@ -67,6 +67,17 @@ const SCHEMA = [
     payload JSONB NOT NULL,
     fetched_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`,
+  `ALTER TABLE notam_cache ADD COLUMN IF NOT EXISTS source TEXT`,
+  `CREATE TABLE IF NOT EXISTS panel_meta (
+    key TEXT PRIMARY KEY,
+    updated_at TIMESTAMPTZ NOT NULL
+  )`,
+  // Últimas cargas conhecidas (malha e cadastro atualizados em 13/12/2026);
+  // a coleta de NOTAM atualiza a própria chave a cada execução.
+  `INSERT INTO panel_meta (key, updated_at) VALUES
+     ('flights', '2026-12-13T12:00:00-03:00'),
+     ('data', '2026-12-13T12:00:00-03:00')
+   ON CONFLICT (key) DO NOTHING`,
 ];
 
 export async function ensureSchema(sql) {

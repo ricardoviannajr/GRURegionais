@@ -51,12 +51,19 @@ export async function seedPanelData(sql, seed) {
 
 export async function loadPanelData(sql) {
   await ensureSchema(sql);
-  const [airportRows, collaboratorRows, flightRows] = await Promise.all([
+  const [airportRows, collaboratorRows, flightRows, metaRows, notamRows] = await Promise.all([
     sql`SELECT * FROM airports ORDER BY sort_order, id`,
     sql`SELECT name, role, airport_iata FROM collaborators ORDER BY airport_iata, name`,
     sql`SELECT * FROM flights ORDER BY sort_order`,
+    sql`SELECT key, updated_at FROM panel_meta`,
+    sql`SELECT max(fetched_at) AS last_at FROM notam_cache`,
   ]);
+  const meta = Object.fromEntries(
+    metaRows.map((row) => [row.key, new Date(row.updated_at).toISOString()]),
+  );
+  if (notamRows[0]?.last_at) meta.notam = new Date(notamRows[0].last_at).toISOString();
   return {
+    meta,
     airports: airportRows.filter((row) => row.kind === 'regional').map(rowToAirport),
     gruAirport: airportRows.filter((row) => row.kind === 'reference').map(rowToAirport)[0] ?? null,
     collaborators: collaboratorRows.map((row) => ({

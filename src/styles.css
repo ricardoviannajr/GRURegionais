@@ -257,3 +257,14 @@ button { cursor: pointer; }
 .notam-item small { display: block; margin-top: 4px; font-size: 11px; color: #7a6a5e; }
 .notam-item p { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: #3d4742; overflow-wrap: anywhere; }
 .notam-credit { display: block; margin: 10px 0 0 26px; font-size: 10px; color: #8a928e; }
+
+.status-indicator { position: relative; }
+.status-button { display: flex; align-items: center; gap: 7px; padding: 7px 12px; color: #3f5a4c; background: #eef6f1; border: 1px solid #cfe3d6; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .06em; cursor: pointer; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #2e9e5b; box-shadow: 0 0 0 3px #2e9e5b2b; }
+.status-popover { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 1200; width: min(280px, 86vw); padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-top: 3px solid #2e9e5b; border-radius: 8px; box-shadow: 0 14px 34px #1e30262e; color: var(--ink); }
+.status-popover strong { display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: .05em; }
+.status-popover ul { margin: 0 0 8px; padding: 0; list-style: none; }
+.status-popover li { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 11px; }
+.status-popover li span { color: #68716e; }
+.status-popover small { color: #8a938f; font-size: 9px; }
+@media (max-width: 640px) { .status-popover { left: auto; right: -40px; transform: none; } }

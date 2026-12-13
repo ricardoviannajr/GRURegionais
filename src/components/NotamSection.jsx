@@ -41,7 +41,10 @@ export function NotamSection({ icao }) {
 
   const { loading, data, error } = state;
   const consulted = data?.consultedAt
-    ? new Date(data.consultedAt).toLocaleDateString('pt-BR') : null;
+    ? new Date(data.consultedAt).toLocaleString('pt-BR', {
+      day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+      timeZone: 'America/Sao_Paulo',
+    }).replace(', ', ' às ').replace(':', 'h') : null;
 
   return (
     <section className="data-section notam-section">
@@ -53,7 +56,7 @@ export function NotamSection({ icao }) {
       {error && <p className="notam-note">{error} Consulte diretamente no AISWEB.</p>}
       {data && !data.configured && (
         <p className="notam-note">
-          Consulta automática aguardando a chave da API AISWEB (DECEA).
+          Aguardando a primeira coleta programada dos NOTAMs (6h, 12h e 18h).
           {' '}<a href={data.sourceUrl} target="_blank" rel="noreferrer">Ver NOTAMs de {icao} no AISWEB</a>.
         </p>
       )}
@@ -63,9 +66,10 @@ export function NotamSection({ icao }) {
       {data?.notams?.map((notam, index) => (
         <NotamItem key={notam.id || index} notam={notam} />
       ))}
-      {data?.configured && data.notams.length > 0 && (
+      {data?.configured && (
         <small className="notam-credit">
-          Fonte: AISWEB/DECEA · atualizado em {consulted}{data.stale ? ' (última consulta válida)' : ''}
+          Fonte: {data.source || 'AISWEB'} · atualizado em {consulted}
+          {data.stale ? ' (última coleta válida)' : ''}
         </small>
       )}
     </section>
