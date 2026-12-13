@@ -103,13 +103,6 @@ export function RegionalMap({ airports, selectedId, weather, onSelect }) {
     [airports],
   );
 
-  function selectAirport(airport) {
-    onSelect(airport.aisweb ? airport.id : 'gru');
-    document.dispatchEvent(new CustomEvent('map-focus-airport', {
-      detail: { latitude: airport.latitude, longitude: airport.longitude, zoom: 6 },
-    }));
-  }
-
   function toggleSatellite(airport) {
     setSatellite((current) => !current);
     onSelect(airport.aisweb ? airport.id : 'gru');
@@ -124,24 +117,6 @@ export function RegionalMap({ airports, selectedId, weather, onSelect }) {
         <div><MapPinned size={17} /><span>COBERTURA NACIONAL</span></div>
         <button type="button" title="Centralizar aeroporto selecionado" aria-label="Centralizar aeroporto selecionado" onClick={() => document.dispatchEvent(new CustomEvent('map-focus-selected'))}><LocateFixed size={16} /></button>
       </div>
-      <nav className="airport-selector" aria-label="Selecionar aeroporto">
-        {airports.map((airport) => {
-          const code = airport.aisweb?.icao_aisweb ?? airport.icao;
-          const active = airport.id === selectedId;
-          return (
-            <button
-              key={airport.id}
-              type="button"
-              className={active ? 'airport-chip airport-chip-active' : 'airport-chip'}
-              aria-pressed={active}
-              onClick={() => selectAirport(airport)}
-            >
-              <strong>{code}</strong>
-              <span>{airport.cidade}</span>
-            </button>
-          );
-        })}
-      </nav>
       <MapContainer bounds={airportBounds} boundsOptions={{ padding: [24, 24] }} scrollWheelZoom className="regional-map">
         {satellite ? (
           <TileLayer

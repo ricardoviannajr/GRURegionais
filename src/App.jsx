@@ -29,6 +29,13 @@ export function App() {
     return () => controller.abort();
   }, [selectedAirport]);
 
+  function selectAirport(airport) {
+    setSelectedId(airport.id);
+    document.dispatchEvent(new CustomEvent('map-focus-airport', {
+      detail: { latitude: airport.latitude, longitude: airport.longitude, zoom: 6 },
+    }));
+  }
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -37,6 +44,24 @@ export function App() {
         </div>
         <div className="network-status"><RadioTower size={15} /> <span>12 AEROPORTOS</span><i /></div>
       </header>
+
+      <nav className="airport-selector" aria-label="Selecionar aeroporto">
+        {airports.map((airport) => {
+          const active = airport.id === selectedId;
+          return (
+            <button
+              key={airport.id}
+              type="button"
+              className={active ? 'airport-chip airport-chip-active' : 'airport-chip'}
+              aria-pressed={active}
+              onClick={() => selectAirport(airport)}
+            >
+              <strong>{airport.aisweb.icao_aisweb}</strong>
+              <span>{airport.cidade}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       <section className="workspace">
         {selectedAirport?.aisweb ? (
