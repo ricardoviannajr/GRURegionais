@@ -37,7 +37,7 @@ Notas por aeroporto e sazonalidade de virada:
 - Araguaína: Gol via Palmas igual, exceto G3 2167 sai às 02:50 (não 02:45); opera na virada.
 - Paulo Afonso, Barreirinhas, São Raimundo Nonato e Porto Alegre do Norte: sem voo regular confirmado, sem retomada.
 
-Ajustes carregados no painel: Araguaína 02:50; Cacoal e Vilhena separados em Ter/Qui vs Sáb (27 → 31 pernas). Sazonalidades de 01–02/01/2027 documentadas acima, grade regular mantida.
+Ajustes carregados no painel: Araguaína 02:50; Cacoal separado em Ter/Qui vs Sáb (27 → 29 pernas; Vilhena Ter/Qui vs Sáb já estava separado desde 13/12). Sazonalidades de 01–02/01/2027 documentadas acima, grade regular mantida.
 
 Grade futura (não carregada no painel):
 - Araguaína direto Brasília G3 1738/1739 já no SIROS fev/2027 (Seg, Ter, Qui, Sáb): fev 22:45–00:40 / 04:05–06:10; mar 22:45–00:30 / 04:30–06:10, coexistindo com via Palmas em 01/02 e sozinho em 02/03 — NÃO carregado ainda (grade futura, painel sem vigência; carregar perto de fev).
