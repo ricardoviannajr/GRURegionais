@@ -53,7 +53,7 @@ export function parsePublicNotamsHtml(html, now = new Date()) {
     .sort((a, b) => String(b.start || '').localeCompare(String(a.start || '')));
 }
 
-export async function fetchPublicNotams(icao, fetchImpl = fetch) {
+export async function fetchPublicNotams(icao, fetchImpl = fetch, now = new Date()) {
   const response = await fetchImpl(NOTAM_PUBLIC_URL, {
     method: 'POST',
     signal: AbortSignal.timeout(30000),
@@ -65,5 +65,5 @@ export async function fetchPublicNotams(icao, fetchImpl = fetch) {
     body: new URLSearchParams({ icaocode: icao, tipo: 'N', busca: 'localidade' }),
   });
   if (!response.ok) throw new Error(`AISWEB respondeu HTTP ${response.status} para ${icao}.`);
-  return parsePublicNotamsHtml(await response.text());
+  return parsePublicNotamsHtml(await response.text(), now);
 }

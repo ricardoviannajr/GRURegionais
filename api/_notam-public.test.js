@@ -45,7 +45,7 @@ describe('fetchPublicNotams', () => {
       seen = { url, body: String(options.body) };
       return { ok: true, text: async () => HTML };
     };
-    const notams = await fetchPublicNotams('SSKW', fetchImpl);
+    const notams = await fetchPublicNotams('SSKW', fetchImpl, NOW);
     expect(seen.url).toContain('aisweb.decea.mil.br/?i=notam');
     expect(seen.body).toContain('icaocode=SSKW');
     expect(seen.body).toContain('busca=localidade');
